@@ -212,4 +212,17 @@ TestMERange_init : UnitTest {
 		)
 	}
 
+	/****************************************************************************************/
+
+	test_put_validInput {
+		var meNote  = MENote.newFromName("C4");
+		var meRange = MERange.newClear(4).put(1, meNote);
+
+		this.assertEquals(
+			meRange[1],
+			meNote,
+			"Testing .put instance method. Should have MENote at index 1."
+		)
+	}
+
 }
