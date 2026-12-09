@@ -28,12 +28,16 @@ MERange : SequenceableCollection {
 
 	/****************************************************************************************/
 
-	*with { |symbol ... args|
-		var newR = this.new(args.size);
+	*with { |symbol ... meNotes|
+		var newR;
 
-		newR.meSymbol = symbol;
-
-		args.do { |n| newR.add(n) };
+		if (meNotes.every { |n| n.isKindOf(MENote) }) {
+			newR = this.new(meNotes.size);
+			newR.meSymbol = symbol;
+			meNotes.do { |n| newR.add(n) };
+		} {
+			Error("args must be of type MENote.").throw;
+		};
 
 		^newR;
 	}
