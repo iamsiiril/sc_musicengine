@@ -71,4 +71,54 @@ TestMERange_init : UnitTest {
 			);
 		};
 	}
+
+	/****************************************************************************************/
+
+	test_with_validInputNoSymbol {
+		var fixture = MERange.with(
+			nil,
+			MENote.newFromName("C-1"),
+			MENote.newFromName("E-1"),
+			MENote.newFromName("G-1"),
+			MENote.newFromName("Bb-1")
+
+		);
+		var expect = MERange.new("C7")[..3];
+
+		this.assert(
+			(fixture == expect) && fixture.meSymbol.isNil,
+			"Testing .with class method, without symbol. Should return true."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_with_validInputWithSymbol {
+		var fixture = MERange.with(
+			MESymbol.new("C7"),
+			MENote.newFromName("C-1"),
+			MENote.newFromName("E-1"),
+			MENote.newFromName("G-1"),
+			MENote.newFromName("Bb-1")
+
+		);
+		var expect = MERange.new("C7")[..3];
+
+		this.assert(
+			(fixture == expect) && fixture.meSymbol.isKindOf(MESymbol),
+			"Testing .with class method, with symbol. Should return true."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_with_invalidInput {
+		var fixture = ["C4", "E4", "G4", "Gb4"];
+
+		this.assertException(
+			{ MERange.with(nil, *fixture) },
+			Error,
+			"Testing .with method with arguments other than MENote. Should throw Error."
+		)
+	}
 }
