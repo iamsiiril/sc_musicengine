@@ -155,6 +155,42 @@ TestMERange_init : UnitTest {
 
 	/****************************************************************************************/
 
+	test_hash_equalRangesSameOrder {
+		var r1 = MERange.new("C7");
+		var r2 = MERange.new("C7");
+
+		this.assert(
+			r1.hash == r2.hash,
+			"Test .hash with similar ranges and same order. Should produce the same hash value."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_hash_equalRangesDifferentOrder {
+		var r1 = MERange.new("C7");
+		var r2 = MERange.new("C7").reverse;
+
+		this.assert(
+			r1.hash != r2.hash,
+			"Test .hash with similar ranges and different order. Should produce different hash values."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_hash_differentRanges {
+		var r1 = MERange.new("C7");
+		var r2 = MERange.new("C");
+
+		this.assert(
+			r1.hash != r2.hash,
+			"Test .hash with different ranges. Should produce different hash values."
+		)
+	}
+
+	/****************************************************************************************/
+
 	test_at_validIndex {
 		var f = (
 			meRange: MERange.new("C"),
