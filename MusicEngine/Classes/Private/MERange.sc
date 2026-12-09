@@ -14,7 +14,7 @@ MERange : SequenceableCollection {
 		var validate = MEDebug.validate;
 
 		case
-		{ newI.isInteger && (newI >= 1) } {
+		{ newI.isInteger && (newI >= 0) } {
 			notes = Array.new(newI);
 		}
 		{ newI.isString } {
