@@ -8,9 +8,9 @@ MERange : SequenceableCollection {
 	var <>meSymbol;
 	var <notes;
 
-	*new { |input| ^super.new.init(input) }
+	*new { |input| ^super.new.initMERange(input) }
 
-	init { |newI|
+	initMERange { |newI|
 		var validate = MEDebug.validate;
 
 		case
@@ -18,7 +18,7 @@ MERange : SequenceableCollection {
 			notes = Array.new(newI);
 		}
 		{ newI.isString } {
-			meSymbol = MESymbol(newI);
+			meSymbol = MESymbol.new(newI);
 			notes    = MERange.getRange(meSymbol, validate);
 		} {
 			Error("% is not a valid input.".format(newI)).throw;
@@ -29,13 +29,13 @@ MERange : SequenceableCollection {
 	/****************************************************************************************/
 
 	*with { |symbol ... args|
-		var newRange = this.new(args.size);
+		var newR = this.new(args.size);
 
-		newRange.meSymbol = symbol;
+		newR.meSymbol = symbol;
 
-		args.do { |n| newRange.add(n) };
+		args.do { |n| newR.add(n) };
 
-		^newRange
+		^newR;
 	}
 
 	/****************************************************************************************/
@@ -52,7 +52,7 @@ MERange : SequenceableCollection {
 		i = 0;
 		while { i < size } {
 			int  = intervalsArr[i];
-			temp = Array(3);
+			temp = Array.new(3);
 
 			temp.add(int.asMIDIOffset);
 			temp.add(int.asLetterOffset);
@@ -150,7 +150,7 @@ MERange : SequenceableCollection {
 
 		i = 0;
 		while { i < size } {
-			range.add(MENote(tempL[i], tempM[i], tempI[i], validate: validate));
+			range.add(MENote.new(tempL[i], tempM[i], tempI[i], validate: validate));
 			i = i + 1;
 		};
 
@@ -164,7 +164,7 @@ MERange : SequenceableCollection {
 
 		MEDebug.log(thisMethod, 1, [newS]);
 
-		#tempM, tempL, tempI = MERange.getOffsets(newS.intervals);
+		#tempM, tempL, tempI = this.getOffsets(newS.intervals);
 
 		MEMIDIValidators.midiOffsetArrayIsValid(tempM, diatonic: false);
 
@@ -172,7 +172,7 @@ MERange : SequenceableCollection {
 		tempM = MEMIDINote.transposeMidiOffset(tempM, tempR, validate);
 		tempL = MENoteName.getNoteLetters(tempL, newS.root[0].asString, validate);
 
-		^MERange.getMENotes(tempM, tempL, tempI, validate);
+		^this.getMENotes(tempM, tempL, tempI, validate);
 	}
 
 	/****************************************************************************************/
@@ -181,7 +181,9 @@ MERange : SequenceableCollection {
 
 	hash {
 		var hash = this.species.hash;
+
 		this.do { |n| hash.bitXor(n.hash) };
+
 		^hash;
 	}
 
@@ -208,7 +210,7 @@ MERange : SequenceableCollection {
 	/****************************************************************************************/
 
 	reverse {
-		var newR = Array(this.size);
+		var newR = Array.new(this.size);
 
 		this.reverseDo { |n| newR.add(n) };
 
@@ -245,7 +247,7 @@ MERange : SequenceableCollection {
 	/****************************************************************************************/
 
 	select { |function|
-		var temp = Array(this.size);
+		var temp = Array.new(this.size);
 		var i = 0;
 
 		while { i < this.size } {
@@ -261,7 +263,7 @@ MERange : SequenceableCollection {
 	/****************************************************************************************/
 
 	reject { |function|
-		var temp = Array(this.size);
+		var temp = Array.new(this.size);
 		var i = 0;
 
 		while { i < this.size } {
@@ -284,7 +286,7 @@ MERange : SequenceableCollection {
 	// Copy methods
 
 	copy {
-		var newR = Array(this.size);
+		var newR = Array.new(this.size);
 
 		this.do { |n| newR.add(n.deepCopy) };
 
@@ -302,7 +304,7 @@ MERange : SequenceableCollection {
 		j = if (end.isNil)   { this.size - 1 } { end };
 
 		size = j - i;
-		temp = Array(size + 1);
+		temp = Array.new(size + 1);
 
 		while { i <= j } {
 			temp.add(this.notes[i].copy);
@@ -322,7 +324,7 @@ MERange : SequenceableCollection {
 		j = if (second.isNil) { 1 } { second };
 
 		size = (this.size / j).ceil;
-		temp = Array(size.asInteger + 1);
+		temp = Array.new(size.asInteger + 1);
 
 		case
 		{ last.isNil             } { k = this.size - 1 }
@@ -354,7 +356,7 @@ MERange : SequenceableCollection {
 
 	clipExtend { |index|
 		var temp = this.notes.clipExtend(index);
-		var newR = Array(temp.size);
+		var newR = Array.new(temp.size);
 
 		temp.do { |n| newR.add(n.deepCopy) };
 
@@ -365,7 +367,7 @@ MERange : SequenceableCollection {
 
 	wrapExtend { |index|
 		var temp = this.notes.wrapExtend(index);
-		var newR = Array(temp.size);
+		var newR = Array.new(temp.size);
 
 		temp.do { |n| newR.add(n.deepCopy) };
 
@@ -377,7 +379,7 @@ MERange : SequenceableCollection {
 
 	foldExtend { |index|
 		var temp = this.notes.foldExtend(index);
-		var newR = Array(temp.size);
+		var newR = Array.new(temp.size);
 
 		temp.do { |n| newR.add(n.deepCopy) };
 
@@ -388,7 +390,7 @@ MERange : SequenceableCollection {
 
 	pyramid { |patternType|
 		var temp = this.notes.pyramid(patternType);
-		var newR = Array(temp.size);
+		var newR = Array.new(temp.size);
 
 		temp.do { |n| newR.add(n.deepCopy) };
 
