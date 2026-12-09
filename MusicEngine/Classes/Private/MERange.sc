@@ -28,6 +28,20 @@ MERange : SequenceableCollection {
 
 	/****************************************************************************************/
 
+	*newClear { |maxSize|
+		var newR;
+
+		if (maxSize.isInteger && (maxSize > 0)) {
+			newR = MERange.new(maxSize);
+			maxSize.do { newR.add(nil) };
+		} {
+			Error("'maxSize' should be Integer of, at least, value 1.").throw;
+		}
+		^newR;
+	}
+
+	/****************************************************************************************/
+
 	*with { |symbol ... meNotes|
 		var newR;
 
