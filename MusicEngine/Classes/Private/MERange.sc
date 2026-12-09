@@ -203,7 +203,7 @@ MERange : SequenceableCollection {
 	hash {
 		var hash = this.species.hash;
 
-		this.do { |n| hash.bitXor(n.hash) };
+		this.do { |n| hash = (hash << 1).bitXor(n.hash) };
 
 		^hash;
 	}
@@ -218,15 +218,30 @@ MERange : SequenceableCollection {
 
 	/****************************************************************************************/
 
-	size { ^notes.size }
+	size { ^this.notes.size }
 
 	/****************************************************************************************/
 
-	put { |index, item| notes.put(index, item) }
+	put { |index, item|
+
+		if (item.isKindOf(MENote) || item.isKindOf(Nil)) {
+			notes.put(index, item);
+		} {
+			Error("'item' must be of type MENote.").throw;
+		};
+	}
+
 
 	/****************************************************************************************/
 
-	add { |item| notes.add(item) }
+	add { |item|
+
+		if (item.isKindOf(MENote) || item.isKindOf(Nil)) {
+			this.notes.add(item);
+		} {
+			Error("'item' must be of type MENote.").throw;
+		};
+	}
 
 	/****************************************************************************************/
 
