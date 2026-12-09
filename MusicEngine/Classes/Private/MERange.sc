@@ -31,14 +31,17 @@ MERange : SequenceableCollection {
 	*with { |symbol ... meNotes|
 		var newR;
 
-		if (meNotes.every { |n| n.isKindOf(MENote) }) {
-			newR = this.new(meNotes.size);
-			newR.meSymbol = symbol;
-			meNotes.do { |n| newR.add(n) };
+		if (meNotes.notEmpty && meNotes.every({ |n| n.isKindOf(MENote) })) {
+			if (symbol.isNil || symbol.isKindOf(MESymbol)) {
+				newR = this.new(meNotes.size);
+				newR.meSymbol = symbol;
+				meNotes.do { |n| newR.add(n) };
+			} {
+				Error("Symbol, if provided, must be of type MESymbol.").throw;
+			}
 		} {
-			Error("args must be of type MENote.").throw;
+			Error("'meNotes' argument must contain objects of type MENote.").throw;
 		};
-
 		^newR;
 	}
 
