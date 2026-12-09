@@ -104,7 +104,7 @@ TestMENote_init : UnitTest {
 
 		this.assert(
 			copy.isKindOf(MENote),
-			"Testing MENote .copy method. Should return a MENote object."
+			"Testing MENote .copy method. Should return a the same MENote object."
 		)
 	}
 
@@ -113,6 +113,30 @@ TestMENote_init : UnitTest {
 	test_copy_hasDifferentIdentity {
 		var meNote = MENote("C", 59, \P1);
 		var copy = meNote.copy;
+
+		this.assert(
+			copy === meNote,
+			"Testing copyed MENote has different identity. Should true."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_deepCopy_isMENote {
+		var meNote = MENote("C", 59, \P1);
+		var copy = meNote.deepCopy;
+
+		this.assert(
+			copy.isKindOf(MENote),
+			"Testing MENote .deepCopy method. Should return a new MENote object."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_deepCopy_hasDifferentIdentity {
+		var meNote = MENote("C", 59, \P1);
+		var copy = meNote.deepCopy;
 
 		this.assert(
 			copy !== meNote,
