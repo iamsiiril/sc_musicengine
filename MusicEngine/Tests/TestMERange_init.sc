@@ -152,4 +152,64 @@ TestMERange_init : UnitTest {
 			"Testing .with method with valid meNotes and invalid symbol. Should throw Error."
 		)
 	}
+
+	/****************************************************************************************/
+
+	test_at_validIndex {
+		var f = (
+			meRange: MERange.new("C"),
+			expect: MENote.newFromName("C-1")
+		);
+
+		this.assertEquals(
+			f.meRange.at(0),
+			f.expect, // Equality in MENotes does not account for degree data.
+			"Testing .at method with valid index. MENotes should be equal."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_at_invalidIndex {
+		var f = (
+			meRange: MERange.new("C"),
+			indices: [-1, 128]
+		);
+
+		f.indices.do { |i|
+
+			this.assertEquals(
+				f.meRange.at(i),
+				nil,
+				"Testing .at method with out-of-range index value: %. Should return nil."
+				.format(i);
+			)
+		};
+	}
+
+	/****************************************************************************************/
+
+	test_species {
+		var meRange = MERange.new("C");
+
+		this.assertEquals(
+			meRange.species,
+			MERange,
+			"Testing .species instance method. Should return MERange."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_size {
+		var meRange = MERange.new("C")[..2];
+		var expected = 3;
+
+		this.assertEquals(
+			meRange.size,
+			expected,
+			"Testing .size instance method. Should return size 3."
+		)
+	}
+
 }
