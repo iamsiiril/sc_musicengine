@@ -81,7 +81,6 @@ TestMERange_init : UnitTest {
 			MENote.newFromName("E-1"),
 			MENote.newFromName("G-1"),
 			MENote.newFromName("Bb-1")
-
 		);
 		var expect = MERange.new("C7")[..3];
 
@@ -100,7 +99,6 @@ TestMERange_init : UnitTest {
 			MENote.newFromName("E-1"),
 			MENote.newFromName("G-1"),
 			MENote.newFromName("Bb-1")
-
 		);
 		var expect = MERange.new("C7")[..3];
 
@@ -112,13 +110,46 @@ TestMERange_init : UnitTest {
 
 	/****************************************************************************************/
 
-	test_with_invalidInput {
+	test_with_invalidInputNoSymbol {
 		var fixture = ["C4", "E4", "G4", "Gb4"];
 
 		this.assertException(
 			{ MERange.with(nil, *fixture) },
 			Error,
 			"Testing .with method with arguments other than MENote. Should throw Error."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_with_invalidInputWithValidSymbol {
+		var fixture = ["C4", "E4", "G4", "Gb4"];
+		var symbol = MESymbol.new("C7");
+
+		this.assertException(
+			{ MERange.with(symbol, *fixture) },
+			Error,
+			"Testing .with method with valid symbol and arguments other than MENote. Should throw Error."
+		)
+	}
+
+	/****************************************************************************************/
+
+	test_with_invalidSymbolWithValidArguments {
+		var f = (
+			meNotes: [
+				MENote.newFromName("C-1"),
+				MENote.newFromName("E-1"),
+				MENote.newFromName("G-1"),
+				MENote.newFromName("Bb-1")
+			],
+			symbol: "C7";
+		);
+
+		this.assertException(
+			{ MERange.with(f.symbol, f.meNotes) },
+			Error,
+			"Testing .with method with valid meNotes and invalid symbol. Should throw Error."
 		)
 	}
 }
